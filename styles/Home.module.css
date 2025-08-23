@@ -1,0 +1,18 @@
+.postList {
+  list-style: none;
+  padding: 0;
+}
+
+.postItem {
+  margin-bottom: 10px;
+}
+
+.postItem a {
+  color: #0070f3;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.postItem a:hover {
+  text-decoration: underline;
+}
