@@ -5,23 +5,27 @@ import Loader from '../../components/Loader'
 import CommentList from '../../components/CommentList'
 import { AppContext } from '../../context/AppContext'
 import styles from '../../styles/Post.module.css'
+import { Post, Comment } from '../../types'   // ✅ підключаємо типи
 
-export default function Post() {
+export default function PostPage() {
   const router = useRouter()
   const { id } = router.query
   const { loading, setLoading, error, setError } = useContext(AppContext)
-  const [post, setPost] = useState<any>(null)
-  const [comments, setComments] = useState<any[]>([])
+
+  // ✅ більше немає any
+  const [post, setPost] = useState<Post | null>(null)
+  const [comments, setComments] = useState<Comment[]>([])
 
   useEffect(() => {
     if (!id) return
+
     const fetchPostData = async () => {
       setLoading(true)
       setError(null)
       try {
         const [postRes, commentsRes] = await Promise.all([
-          axios.get(`https://jsonplaceholder.typicode.com/posts/${id}`),
-          axios.get(`https://jsonplaceholder.typicode.com/posts/${id}/comments`)
+          axios.get<Post>(`https://jsonplaceholder.typicode.com/posts/${id}`),
+          axios.get<Comment[]>(`https://jsonplaceholder.typicode.com/posts/${id}/comments`)
         ])
         setPost(postRes.data)
         setComments(commentsRes.data)
@@ -31,8 +35,9 @@ export default function Post() {
         setLoading(false)
       }
     }
+
     fetchPostData()
-  }, [id])
+  }, [id, setLoading, setError])
 
   if (loading) return <Loader />
   if (error) return <p style={{ color: 'red' }}>{error}</p>
@@ -42,8 +47,10 @@ export default function Post() {
     <div className={styles.container}>
       <h1>{post.title}</h1>
       <p>{post.body}</p>
+
       <h2>Коментарі</h2>
       <CommentList comments={comments} />
     </div>
   )
 }
+

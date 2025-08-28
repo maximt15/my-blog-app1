@@ -1,20 +1,23 @@
-import Link from 'next/link'
-import styles from '../styles/Home.module.css'
+// components/PostList.tsx
+import Link from "next/link"
+import { Post } from "../types"
 
-interface Post {
-  id: number
-  title: string
+interface Props {
+  posts: Post[]
 }
 
-export default function PostList({ posts }: { posts: Post[] }) {
+export default function PostList({ posts }: Props) {
   return (
-    <ul className={styles.postList}>
+    <div>
       {posts.map((post) => (
-        <li key={post.id} className={styles.postItem}>
-          <Link href={`/posts/${post.id}`}>{post.title}</Link>
-
-        </li>
+        <div key={post.id}>
+          <h3>
+            <Link href={`/posts/${post.id}`}>{post.title}</Link>
+          </h3>
+          <p>{post.body}</p>
+        </div>
       ))}
-    </ul>
+    </div>
   )
 }
+
